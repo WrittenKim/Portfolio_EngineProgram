@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그래픽스 엔진 프로그래머 포트폴리오</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 네비게이션 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><i class="fas fa-cube"></i> Graphics Engine</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#mikecrush-ui" class="nav-link">UI 최적화</a>
+                <a href="#laststation-bloom" class="nav-link">Bloom 셰이더</a>
+                <a href="#4mining-mobile" class="nav-link">모바일 빌드</a>
+                <a href="#jumping-shot" class="nav-link">점핑샷 데모</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 메인 컨테이너 -->
+    <div class="main-container">
+        <div class="vertical-scroll">
+            <!-- 홈 섹션 -->
+            <section class="section" id="home">
+                <div class="section-content">
+                    <div class="hero-content">
+                        <h1 class="hero-title">그래픽스 엔진</h1>
+                        <h2 class="hero-subtitle">프로그래머</h2>
+                        <p class="hero-description">
+                            Unity URP 기반 렌더링 최적화와 커스텀 셰이더 개발 경력자로,<br>
+                            성능과 시각적 퀄리티를 동시에 달성하는 그래픽스 솔루션을 제공합니다.
+                        </p>
+                        <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>4+</h3>
+                            <p>최적화 프로젝트</p>
+                        </div>
+                            <div class="stat-item">
+                                <h3>60fps</h3>
+                                <p>안정적 성능</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>Unity</h3>
+                                <p>URP 기반</p>
+                            </div>
+                        </div>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" onclick="scrollToSection('mikecrush-ui')">
+                                <i class="fas fa-play"></i> 프로젝트 보기
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="game-icons">
+                            <div class="game-icon" data-game="mikecrush-ui">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>UI 최적화</span>
+                            </div>
+                            <div class="game-icon" data-game="laststation-bloom">
+                                <i class="fas fa-magic"></i>
+                                <span>Bloom 셰이더</span>
+                            </div>
+                            <div class="game-icon" data-game="4mining-mobile">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>모바일 빌드</span>
+                            </div>
+                            <div class="game-icon" data-game="jumping-shot">
+                                <i class="fas fa-bolt"></i>
+                                <span>점핑샷 데모</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- UI 렌더링 최적화 섹션 -->
+            <section class="section game-section" id="mikecrush-ui">
+                <div class="section-content">
+                    <div class="game-header">
+                        <div class="game-info">
+                            <h1 class="game-title">UI 렌더링 최적화</h1>
+                            <div class="game-meta">
+                                <span class="game-genre">URP 기반</span>
+                                <span class="game-platform">WebGL</span>
+                            </div>
+                            <div class="game-tech">
+                                <span class="tech-tag">Unity Profiler</span>
+                                <span class="tech-tag">URP</span>
+                                <span class="tech-tag">Canvas Optimization</span>
+                            </div>
+                        </div>
+                        <div class="game-video">
+                            <div class="video-container">
+                                <div class="image-gallery">
+                                    <div class="image-item" onclick="openImageModal('mobile_page.gif', 'UI 최적화 결과 - 모바일')">
+                                        <img src="mobile_page.gif" alt="UI 최적화 결과 - 모바일" class="game-image">
+                                        <div class="image-label">모바일 화면</div>
+                                    </div>
+                                    <div class="image-item" onclick="openImageModal('pc_page.png', 'UI 최적화 결과 - PC')">
+                                        <img src="pc_page.png" alt="UI 최적화 결과 - PC" class="game-image">
+                                        <div class="image-label">PC 화면</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-details">
+                        <div class="detail-section">
+                            <h3><i class="fas fa-tachometer-alt"></i> 문제 분석</h3>
+                            <p>Unity Profiler를 통해 UI 애니메이션 중 Frame Drop 현상 원인 분석. 동적 UI 구성 방식이 Canvas Rebuild/Batch Break를 유발하는 것을 확인했습니다.</p>
+                        </div>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-cogs"></i> 해결 방안</h3>
+                            <p>기존 UI를 오브젝트 기반 교체로 구조 변경하여 성능 향상. 동적 UI 요소들을 정적 오브젝트로 전환하고 Canvas 분리 전략을 적용했습니다.</p>
+                        </div>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-chart-line"></i> 성과</h3>
+                            <p><strong>결과:</strong> UI 애니메이션 중 FPS 안정화(60→ 안정적 유지), CPU Spike 제거. 렌더링 성능이 크게 향상되어 부드러운 UI 애니메이션을 구현했습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 경량화용 Bloom 셰이더 섹션 -->
+            <section class="section game-section" id="laststation-bloom">
+                <div class="section-content">
+                    <div class="game-header">
+                        <div class="game-info">
+                            <h1 class="game-title">경량화용 Bloom 셰이더</h1>
+                            <div class="game-meta">
+                                <span class="game-genre">Web 최적화</span>
+                                <span class="game-platform">WebGL</span>
+                            </div>
+                            <div class="game-tech">
+                                <span class="tech-tag">Shader Graph</span>
+                                <span class="tech-tag">HLSL</span>
+                                <span class="tech-tag">WebGL</span>
+                            </div>
+                        </div>
+                        <div class="game-video">
+                            <div class="video-container">
+                                <iframe 
+                                    id="bloom-video" 
+                                    src="https://www.youtube.com/embed/5xPjVHDgFDE" 
+                                    title="Bloom 셰이더 데모 영상"
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    allowfullscreen>
+                                </iframe>
+                                <div class="video-overlay" onclick="openYouTubeVideo('5xPjVHDgFDE')">
+                                    <button class="play-btn">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-details">
+                        <div class="detail-section">
+                            <h3><i class="fas fa-globe"></i> 프로젝트 목표</h3>
+                            <p>저사양 브라우저 환경 대응을 위해 기본 Unity Bloom 대신 경량 커스텀 Bloom 셰이더 구현. WebGL 환경에서도 안정적인 성능을 보장하는 것이 목표였습니다.</p>
+                        </div>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-code"></i> 기술 구현</h3>
+                            <p>Shader Graph + HLSL 병용하여 연산 간소화 및 GPU 부하 최소화. 기존 Unity의 HDR 파이프라인 대신 경량화된 커스텀 구현으로 성능을 최적화했습니다.</p>
+                        </div>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-chart-line"></i> 성과</h3>
+                            <p><strong>결과:</strong> WebGL 환경에서도 안정적인 프레임 유지, 시각적 퀄리티 유지. 저사양 브라우저에서도 부드러운 Bloom 효과를 구현했습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 모바일 빌드 대응 섹션 -->
+            <section class="section game-section" id="4mining-mobile">
+                <div class="section-content">
+                    <div class="game-header">
+                        <div class="game-info">
+                            <h1 class="game-title">모바일 빌드 대응</h1>
+                            <div class="game-meta">
+                                <span class="game-genre">크로스 플랫폼</span>
+                                <span class="game-platform">iOS/Android</span>
+                            </div>
+                            <div class="game-tech">
+                                <span class="tech-tag">Unity</span>
+                                <span class="tech-tag">TextMeshPro</span>
+                                <span class="tech-tag">Mobile SDK</span>
+                            </div>
+                        </div>
+                        <div class="game-video">
+                            <div class="video-container">
+                                <iframe 
+                                    id="mobile-video" 
+                                    src="https://www.youtube.com/embed/tO8AoATArrg" 
+                                    title="모바일 빌드 최적화 영상"
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    allowfullscreen>
+                                </iframe>
+                                <div class="video-overlay" onclick="openYouTubeVideo('tO8AoATArrg')">
+                                    <button class="play-btn">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-details">
+                        <div class="detail-section">
+                            <h3><i class="fas fa-mobile-alt"></i> 프로젝트 범위</h3>
+                            <p>Android / iOS 빌드 대응 경험 (빌드 세팅, 플랫폼별 이슈 대응 포함). 크로스 플랫폼 개발 환경 구축과 각 플랫폼별 특성에 맞는 최적화 작업을 수행했습니다.</p>
+                        </div>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-font"></i> 텍스트 렌더링 이슈</h3>
+                            <p>특정 기기에서 TextMeshPro 렌더링 깨짐 문제 발생 → 폰트 Asset 재구성 및 폴백 처리로 해결. 다양한 기기 환경에서 일관된 텍스트 렌더링을 보장했습니다.</p>
+                        </div>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-check-circle"></i> 성과</h3>
+                            <p><strong>결과:</strong> 플랫폼 간 텍스트 렌더링 일관성 확보, QA 통과. Android와 iOS 환경에서 안정적인 텍스트 표시를 구현했습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 점핑샷 데모 섹션 -->
+            <section class="section game-section" id="jumping-shot">
+                <div class="section-content">
+                    <div class="game-header">
+                        <div class="game-info">
+                            <h1 class="game-title">점핑샷 데모</h1>
+                            <div class="game-meta">
+                                <span class="game-genre">Unity URP + Light</span>
+                                <span class="game-platform">Unity</span>
+                            </div>
+                            <div class="game-tech">
+                                <span class="tech-tag">URP</span>
+                                <span class="tech-tag">Light System</span>
+                                <span class="tech-tag">Performance</span>
+                            </div>
+                        </div>
+                        <div class="game-video">
+                            <div class="video-container">
+                                <div class="image-gallery">
+                                    <div class="image-item" onclick="openImageModal('jumpingShot.gif', '점핑샷 데모 연출')">
+                                        <img src="jumpingShot.gif" alt="점핑샷 데모 연출" class="game-image">
+                                        <div class="image-label">Light 연출 데모</div>
+                                    </div>
+                                    <div class="image-item" onclick="openYouTubeVideo('1hGowvJpE3E')">
+                                        <img src="jumpingShot.gif" alt="점핑샷 데모 영상" class="game-image">
+                                        <div class="image-label">YouTube 영상</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-details">
+                        <div class="detail-section">
+                            <h3><i class="fas fa-lightbulb"></i> 프로젝트 목표</h3>
+                            <p>URP 기반 데모 프로젝트에서 조명(Light) 시스템을 활용한 연출 효과 구현. Spot Light, Point Light, Emissive Material 등을 이용해 공격, 점프 타이밍에 시각적 피드백을 추가했습니다.</p>
+                        </div>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-cogs"></i> 기술 구현</h3>
+                            <p>타이밍에 맞춰 실시간 Light Intensity 조절 및 컬러 보간 처리. 성능 고려해 Light 수 제한 및 셰도우 비활성화 조건 분기 처리 적용으로 최적화를 달성했습니다.</p>
+                        </div>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-chart-line"></i> 성과</h3>
+                            <p><strong>결과:</strong> 가벼운 시스템 내에서도 강한 피드백을 주는 연출 구현, 시각적 몰입도 향상. URP의 Light 시스템을 효율적으로 활용하여 성능과 시각적 퀄리티를 동시에 확보했습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- 스크롤 인디케이터 -->
+    <div class="scroll-indicator">
+        <div class="scroll-progress"></div>
+    </div>
+
+    <!-- 영상 모달 -->
+    <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <video id="modalVideo" controls>
+                <source src="#" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- 이미지 모달 -->
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeImageModal()">&times;</span>
+            <img id="modalImage" src="" alt="">
+            <div class="image-info">
+                <h3 id="imageTitle"></h3>
+                <p>영상의 경우 면접 시 따로 보여드리겠습니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
